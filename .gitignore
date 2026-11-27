@@ -1,0 +1,6 @@
+node_modules/
+secrets/
+out/
+cache/
+*.zip
+worker.bundle.mjs

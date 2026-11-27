@@ -1,0 +1,27 @@
+{
+ "buyer_agent": {
+  "token_id": 1547,
+  "badge": "JyP9U6Tyagy89ZvLUR6Li",
+  "owner": "3zDfWxwqRi25bUJ7QvNsoZopC5YbqmG1ynqRAd5SASVrFc1dBy",
+  "agent": "4fuH446nxXxeyjn5Yc4owuiYpLC1fKQEtci28Z9YLozNNFj87X",
+  "eth_address": "0x0f6984f1541e16D6b96B773C499f3be513695825",
+  "external_key": {
+   "namespace": "eip155:1",
+   "key_type": "secp256k1-compressed",
+   "public_key_hex": "0382afbd03906ab8045be91b94a87193178ee9d7a7425c004d094a472911d47273"
+  },
+  "card_url": "https://kya.w1752845421.workers.dev/agent-card.json",
+  "mandate_url": "https://kya.w1752845421.workers.dev/mandate.json"
+ },
+ "seller_agent": {
+  "token_id": 1551,
+  "badge": "JyP9UAquJnxqU4sRQgoAu",
+  "address": "4B1QkeYevePyv3SLgPsmHVqMCZLS5i31AFXNWcE1ofQhmZX4K5",
+  "card_url": "https://kya.w1752845421.workers.dev/seller-card.json"
+ },
+ "accounts": {
+  "owner": "3zDfWxwqRi25bUJ7QvNsoZopC5YbqmG1ynqRAd5SASVrFc1dBy",
+  "agent": "4fuH446nxXxeyjn5Yc4owuiYpLC1fKQEtci28Z9YLozNNFj87X",
+  "seller": "4B1QkeYevePyv3SLgPsmHVqMCZLS5i31AFXNWcE1ofQhmZX4K5"
+ }
+}

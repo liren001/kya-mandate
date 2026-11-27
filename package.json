@@ -1,0 +1,12 @@
+{
+ "name": "kya-mandate",
+ "version": "1.0.0",
+ "description": "Owner-signed authority and tamper-evident receipts for autonomous agents on Concordium",
+ "type": "module",
+ "license": "MIT",
+ "dependencies": {
+  "@concordium/web-sdk": "^12.1.0",
+  "@x402/concordium": "^2.32.0",
+  "ethers": "^6"
+ }
+}
