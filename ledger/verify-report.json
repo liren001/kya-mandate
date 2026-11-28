@@ -1,9 +1,9 @@
 {
  "source": "inbox",
- "receipts": 8,
+ "receipts": 14,
  "problems": [],
  "chain_intact": true,
- "signatures_valid": 8,
+ "signatures_valid": 14,
  "signer": "0x0f6984f1541e16D6b96B773C499f3be513695825",
  "mandate": {
   "url": "https://kya.w1752845421.workers.dev/mandate.json",
@@ -26,15 +26,15 @@
   "match": true
  },
  "anchor": {
-  "seq": 8,
-  "txHash": "a97689ef66b7525d801f94ee57256c8fa1419ecf0c8551322e83c116a4248837",
+  "seq": 14,
+  "txHash": "58e60ca129101c9ab50e8d9c36b022038e19594fad8a9bc7a49a4c2e6b99cb38",
   "on_chain_type": "transferWithMemo",
-  "memo": "KYA1|8|0890229bcc9236b0fa18a441a7f91f0aa5416b3ba3071b9dee545510ae255c5d",
+  "memo": "KYA1|14|bd687483152fd9bea36afe0c35acbc47c4396c316ad94040b6f2a2deab1116da",
   "memo_matches_head": true
  },
  "outcomes": {
-  "allowed": 2,
-  "blocked": 4,
+  "allowed": 7,
+  "blocked": 5,
   "failed": 2
  },
  "verdict": "PASS"
