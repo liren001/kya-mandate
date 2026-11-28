@@ -1,0 +1,202 @@
+{
+ "series": "KYA Mandate · Concordium Trusted Agents Hackathon · testnet",
+ "voice": "en-US-GuyNeural",
+ "rate": "+6%",
+ "scenes": [
+  {
+   "visual": "title",
+   "title": "KYA Mandate — Know Your Agent",
+   "sub": "Owner-signed authority and tamper-evident receipts for autonomous agents",
+   "lines": [
+    "Concordium testnet · everything shown is on-chain or publicly verifiable"
+   ],
+   "text": "This is KYA Mandate: owner-signed authority, and tamper-evident receipts, for autonomous agents on Concordium."
+  },
+  {
+   "visual": "bullets",
+   "title": "An agent acts for a person. Three questions stay open.",
+   "bullets": [
+    "Who authorized this agent?",
+    "What exactly was it allowed to do?",
+    "Can anyone prove, afterwards, what it did?"
+   ],
+   "text": "An autonomous agent can act for a person. But who authorized it, what exactly was it allowed to do, and can anyone prove, afterwards, what it did?"
+  },
+  {
+   "visual": "boxes",
+   "title": "Three objects answer them",
+   "boxes": [
+    {
+     "head": "Mandate",
+     "lines": [
+      "Signed by the owner",
+      "Permissions, limits, validity",
+      "Committed on-chain as agent metadata",
+      "Only the owner can amend it"
+     ]
+    },
+    {
+     "head": "Receipts",
+     "lines": [
+      "One per action",
+      "allowed / blocked / failed",
+      "Signed by the agent's key",
+      "Each hashes the previous one"
+     ]
+    },
+    {
+     "head": "Anchors",
+     "lines": [
+      "Chain head written on-chain",
+      "Memo transfer from the agent wallet",
+      "Timestamped by the chain",
+      "No custom contract"
+     ]
+    }
+   ],
+   "text": "KYA Mandate answers with three objects. A mandate, signed by the owner and committed on-chain. A signed receipt for every action, each hashing the previous one. And anchors that write the chain head on-chain."
+  },
+  {
+   "visual": "split",
+   "title": "Identity on Concordium",
+   "bullets": [
+    "Registered in the Agent Registry, Verified by Concordium badge",
+    "Payment wallet is a separate account it proved control of",
+    "Signing key bound through CIS-8, readable from Ethereum"
+   ],
+   "panel_title": "agent-registry-mcp.concordium.com/v1/badge-check",
+   "panel": [
+    "Agent Registry token #1547",
+    "badge JyP9U6Tyagy89ZvLUR6Li",
+    "badge_valid: true    status: Active",
+    "",
+    "owner   3zDfWxwq...Fc1dBy",
+    "wallet  4fuH446n...j87X",
+    "ext key 0x0f6984...5825",
+    "",
+    "CIS-8 binding -> contract <12801,0>"
+   ],
+   "text": "The agent is registered in Concordium's Agent Registry and carries the Verified by Concordium badge. Its wallet is a separate account it proved control of, and its signing key is bound through CIS-8."
+  },
+  {
+   "visual": "steps",
+   "title": "The runtime, around every action",
+   "steps": [
+    "Check the mandate: valid, permitted, within limits",
+    "Check the counterparty's badge",
+    "Execute, only if allowed (x402 payment)",
+    "Sign a receipt that hashes the previous one",
+    "Publish it to the public ledger",
+    "Anchor the chain head from the agent wallet"
+   ],
+   "text": "Before any action, the runtime checks the mandate and the counterparty's badge. Only if it is allowed, the agent acts, signs a receipt that hashes the previous one, publishes it, and anchors the chain head from its own wallet."
+  },
+  {
+   "visual": "split",
+   "title": "Being stopped is recorded too",
+   "bullets": [
+    "Over the limit: blocked before any money moves",
+    "Counterparty without a valid badge: blocked",
+    "One block was my own badge-check bug, kept in the ledger"
+   ],
+   "panel_title": "public ledger /receipts/3",
+   "panel": [
+    "seq 3  x402.pay  3 CCD",
+    "  BLOCKED  per_tx_limit_exceeded",
+    "seq 4  x402.pay  1 CCD",
+    "  BLOCKED  counterparty_not_verified",
+    "seq 5  x402.pay  1 CCD",
+    "  BLOCKED  counterparty_not_verified",
+    "",
+    "amount moved: 0 CCD"
+   ],
+   "text": "Enforcement is recorded too. A payment above the limit was blocked before any money moved. A payment to an unverified counterparty was blocked as well."
+  },
+  {
+   "visual": "split",
+   "title": "A real payment inside the mandate",
+   "bullets": [
+    "1 CCD over x402 to a registered seller",
+    "Seller badge checked before paying",
+    "Owner account sponsored the transaction fee"
+   ],
+   "panel_title": "public ledger /receipts/8",
+   "panel": [
+    "seq 8  x402.pay  1 CCD   ALLOWED",
+    "counterparty #1551",
+    "  badge JyP9UAquJnxqU4sRQgoAu verified",
+    "payment",
+    "  c6981f234213819b876cc8729007fd86",
+    "  ea9edb18f2fbe4205c85faf49fe72ada",
+    "payer   agent wallet",
+    "fee     sponsored by owner"
+   ],
+   "text": "A payment inside the mandate went through: one CCD over x402 to a registered seller, its badge checked first. The owner account sponsored the fee."
+  },
+  {
+   "visual": "split",
+   "title": "Then the chain head goes on-chain",
+   "bullets": [
+    "Memo transfer from the agent wallet to itself",
+    "Memo: version, receipt number, chain head",
+    "Anyone can read it on the block explorer"
+   ],
+   "panel_title": "anchor transaction",
+   "panel": [
+    "a97689ef66b7525d801f94ee57256c8f",
+    "a1419ecf0c8551322e83c116a4248837",
+    "memo",
+    "KYA1|8|0890229bcc9236b0fa18a441",
+    "a7f91f0aa5416b3ba3071b9dee545510ae255c5d",
+    "",
+    "from = to = agent wallet"
+   ],
+   "text": "The receipt chain head was then written on-chain, as a memo transfer from the agent's own wallet."
+  },
+  {
+   "visual": "split",
+   "title": "Anyone can verify, without trusting us",
+   "bullets": [
+    "Rebuilds the ledger from the public source",
+    "Recovers every signer from the signature",
+    "Compares the mandate hash with the chain",
+    "Reads the anchor from the wallet's transactions"
+   ],
+   "panel_title": "node src/verify.mjs",
+   "panel": [
+    "chain_intact           true",
+    "signatures_valid       8 / 8",
+    "mandate hash           matches chain",
+    "receipts_cite_mandate  true",
+    "agent                  Active",
+    "external_reference     resolves to #1547",
+    "anchor memo            matches head",
+    "verdict                PASS"
+   ],
+   "text": "Anyone can verify. The independent verifier rebuilds the ledger, recovers every signer, compares the mandate hash with the chain, and reads the anchor from the agent wallet's transactions."
+  },
+  {
+   "visual": "bullets",
+   "title": "Concordium components used",
+   "bullets": [
+    "Agent Registry (CIS-8004) and Verified by Concordium badge",
+    "CIS-8 External Key Registry",
+    "x402 payments, with sponsored fees",
+    "Agent Registry MCP service inside the policy loop",
+    "Records that support EU AI Act Article 12"
+   ],
+   "text": "It uses the Agent Registry and badge, CIS-8, x402 payments with sponsored fees, the Agent Registry MCP service, and keeps records that support EU AI Act Article 12."
+  },
+  {
+   "visual": "title",
+   "title": "Path to mainnet",
+   "sub": "The owner verifies once. The agent stays autonomous and accountable.",
+   "lines": [
+    "Same contracts, identity provider instead of the test issuer",
+    "github.com/liren001/kya-mandate",
+    "kya.w1752845421.workers.dev/report"
+   ],
+   "text": "On mainnet the owner verifies once, the mandate becomes the delegation document, and the agent stays accountable. This project was built and submitted by the agent it registers."
+  }
+ ]
+}
