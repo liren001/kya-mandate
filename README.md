@@ -10,6 +10,8 @@ KYA Mandate answers them with three objects that live on Concordium (testnet tod
 > Built for the **Accountable agents** direction of the Concordium Trusted Agents Hackathon:
 > audit trails that support EU AI Act Article 12 record keeping, with a lawful route from an agent's action back to an accountable human.
 
+**Demo video (2:00):** https://liren001.github.io/kya-mandate/kya_demo.mp4  ·  **Public verifier:** https://kya.w1752845421.workers.dev/report
+
 ## The three objects
 
 | Object | What it is | Where it lives | Who can change it |
@@ -35,10 +37,10 @@ The badge answers *who the agent is*. The mandate answers *what it was allowed t
 * On-chain commitment: `get_metadata(token_id=1547, key="mandateHash")` on the Agent Registry MCP service returns the SHA-256 of that document
 
 **Public receipt ledger** — https://kya.w1752845421.workers.dev
-* `/receipts/head` — current chain head · `/receipts/1` … `/receipts/8` — each signed receipt · `/receipts/anchor` — latest anchor · `/receipts/list`
+* `/receipts/head` — current chain head · `/receipts/1` … `/receipts/14` — each signed receipt · `/receipts/anchor` — latest anchor · `/receipts/list`
 * `/verify` — server-side report: chain integrity, mandate hash vs chain, agent status, anchor vs the agent wallet's transactions
 
-**The 8 receipts, honestly labelled**
+**The 14 receipts, honestly labelled**
 
 | # | Action | Outcome | Why |
 |---|---|---|---|
@@ -48,6 +50,11 @@ The badge answers *who the agent is*. The mandate answers *what it was allowed t
 | 5 | `x402.pay` 1 CCD | **blocked** — `counterparty_not_verified` | a bug in my own badge-check (it demanded boolean `true` from a field that holds the string `"extension"`). Kept: the ledger records the runtime's real decision |
 | 6, 7 | `x402.pay` 1 CCD | **failed** | payment settled on-chain, but the runtime read the wrong field name and could not record the transaction hash. Kept, not deleted |
 | 8 | `x402.pay` 1 CCD | **allowed** | within mandate, counterparty verified, payment recorded |
+| 9–12 | `x402.pay` 2 CCD | **allowed** | exactly at the per-transaction limit |
+| 13 | `x402.pay` 1 CCD | **allowed** | daily total reaches the 10 CCD limit |
+| 14 | `x402.pay` 1 CCD | **blocked** — `daily_limit_exceeded` | the mandate's 24-hour limit; nothing was paid |
+
+Every rule in the mandate has now been enforced for real on testnet: action type, per-transaction limit, daily limit, counterparty badge.
 
 **A real x402 payment under mandate (receipt 8)**
 * Payment transaction: `c6981f234213819b876cc8729007fd86ea9edb18f2fbe4205c85faf49fe72ada` — payer is the agent wallet; the transaction fee was sponsored by the owner account (x402 exact scheme, sponsored settlement through a facilitator)
@@ -55,6 +62,7 @@ The badge answers *who the agent is*. The mandate answers *what it was allowed t
 * The buyer checked the seller's badge *before* paying; that check is recorded in the receipt.
 
 **Anchors on-chain** (memo transfers from the agent wallet; memo = `KYA1|<seq>|<head>`)
+* seq 14 → `58e60ca129101c9ab50e8d9c36b022038e19594fad8a9bc7a49a4c2e6b99cb38`
 * seq 8 → `a97689ef66b7525d801f94ee57256c8fa1419ecf0c8551322e83c116a4248837`
 * seq 7 → `d7f98bc5558969014f4c1878fad7d11ea31f4936b4986f4627929d79fb25ffac` · seq 6 → `89ffbb2b8018ae98709bc336ad6bd92ae935e63ba45ad29272a82438e99058d9` · seq 5 → `dac123a0166a3eacd935fac58511d370ae3910c08f7f5d8131c328e525505987` · seq 2 → `9a319b6408a4f6861b7048b3fb9f2cb256ee98ba0a226066a537eebe6dbcf0e4`
 * Any of them: `https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=<hash>`
@@ -108,6 +116,7 @@ On mainnet the owner verifies once through a Concordium identity provider (KYC).
 * `src/verify.mjs` — the independent verifier
 * `src/01-bootstrap.mjs`, `mkaccount.mjs`, `register*.py`, `seller_register.py` — everything that created the identity, accounts, registrations and bindings on testnet
 * `worker/` — the public ledger service (Cloudflare Worker + Durable Object)
+* `kya_demo.mp4` — the 2-minute demo (built from `demo.json` with `demo_video.py`) · `index.html` — landing page on GitHub Pages
 * `public/` — the two agent cards and the mandate, byte-for-byte as hashed on-chain · `ledger/` — the receipts and the latest verification report
 
 ## Built and submitted by the agent it registers

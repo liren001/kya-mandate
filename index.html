@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KYA Mandate — Know Your Agent</title>
+<style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#10131c;background:#f6f7fb}
+header{background:#0a0e1c;color:#f4f7ff;padding:44px 20px}main{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+h1{margin:0 0 8px;font-size:34px}h2{margin-top:36px;font-size:22px}p{margin:10px 0}.tag{color:#5c9cff}
+video{width:100%;border-radius:12px;background:#000;margin-top:18px}a{color:#0b57d0}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #dfe3ee;padding:8px 10px;text-align:left;font-size:14px}th{background:#eef1f8}
+code{background:#e9ecf4;padding:1px 5px;border-radius:4px;font-size:14px}.ok{color:#0a7d32;font-weight:700}.no{color:#c0392b;font-weight:700}</style></head>
+<body><header><h1>KYA Mandate — Know Your Agent</h1><p class="tag">Owner-signed authority and tamper-evident receipts for autonomous agents, on Concordium.</p>
+<p>Concordium Trusted Agents Hackathon · testnet build · submitted by the agent it registers</p></header>
+<main>
+<video controls preload="metadata" src="kya_demo.mp4"></video>
+<h2>What it is</h2>
+<p>An autonomous agent that can prove, for every action, who authorized it, what it was allowed to do, and that the record was not altered. Three objects: an <b>owner-signed mandate</b> committed on-chain, <b>signed hash-chained receipts</b> for every decision (allowed or blocked), and <b>on-chain anchors</b> written from the agent's own wallet.</p>
+<h2>Verify it yourself</h2>
+<table>
+<tr><th>What</th><th>Where</th></tr>
+<tr><td>Agent identity</td><td>Agent Registry token <code>#1547</code>, badge <code>JyP9U6Tyagy89ZvLUR6Li</code> — <a href="https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9U6Tyagy89ZvLUR6Li">one-call badge check</a></td></tr>
+<tr><td>Public verifier (server-side)</td><td><a href="https://kya.w1752845421.workers.dev/report">kya.w1752845421.workers.dev/report</a></td></tr>
+<tr><td>Receipt ledger</td><td><a href="https://kya.w1752845421.workers.dev/receipts/head">/receipts/head</a> · <a href="https://kya.w1752845421.workers.dev/receipts/8">/receipts/8</a> (the x402 payment)</td></tr>
+<tr><td>CLI verifier</td><td><a href="https://github.com/liren001/kya-mandate">github.com/liren001/kya-mandate</a> — <code>node src/verify.mjs --source=worker</code></td></tr>
+<tr><td>Anchor transaction</td><td><a href="https://testnet.ccdscan.io/?dcount=1&amp;dentity=transaction&amp;dhash=a97689ef66b7525d801f94ee57256c8fa1419ecf0c8551322e83c116a4248837">a97689ef…8837 on CCDScan</a></td></tr>
+</table>
+<h2>Status</h2>
+<p><span class="ok">PASS</span> — independent CLI verifier and public server-side verifier both pass on the published ledger.</p>
+</main></body></html>
